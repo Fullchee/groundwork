@@ -1,0 +1,20 @@
+/* A stand-in for an app that clears Tailwind's own theme. */
+@import "tailwindcss" source("..");
+@import "./cleared-theme.css";
+@import "../../styles.css";
+
+@theme {
+  --color-background: #f7f7f7;
+  --color-foreground: #000;
+  --color-card: #fff;
+  --color-popover: #fff;
+  --color-popover-foreground: #000;
+  --color-primary: #008254;
+  --color-primary-foreground: #fff;
+  --color-accent: #effcf8;
+  --color-muted-foreground: #5c5e62;
+  --color-destructive: #c42020;
+  --color-border: #ebebec;
+  --color-input: #64666a;
+  --color-ring: #008254;
+}
