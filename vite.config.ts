@@ -47,6 +47,8 @@ export default defineConfig({
       })),
     ],
   },
+  // The Backlog.md CLI writes tasks in its own Markdown style.
+  fmt: { ignorePatterns: ["backlog/**"] },
   lint: {
     plugins: ["typescript", "unicorn", "oxc", "import", "promise", "react", "jsx-a11y"],
     categories: { correctness: "error" },
