@@ -3,8 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "./cn";
 
-/** A link that looks like a button takes these classes. */
-export const buttonVariants = cva(
+const variants = cva(
   "inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-2 gw-rounded-control border border-transparent gw-label whitespace-nowrap gw-focus transition-colors select-none aria-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
   {
     variants: {
@@ -32,14 +31,17 @@ export const buttonVariants = cva(
   },
 );
 
+/** A link that looks like a button takes these classes. */
+export const buttonVariants = (props?: Parameters<typeof variants>[0]) => cn(variants(props));
+
 export type ButtonProps = Omit<ComponentProps<typeof ButtonPrimitive>, "className"> &
-  VariantProps<typeof buttonVariants> & { className?: string | undefined };
+  VariantProps<typeof variants> & { className?: string | undefined };
 
 export function Button({ className, variant, size, ...props }: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size }), className)}
+      className={buttonVariants({ variant, size, className })}
       {...props}
     />
   );
