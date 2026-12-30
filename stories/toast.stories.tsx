@@ -1,5 +1,6 @@
+import { within } from "storybook/test";
 import preview from "../.storybook/preview";
-import { Button, showToast, Toaster, type ToastOptions } from "../src/ui";
+import { BottomSheet, Button, showToast, Toaster, type ToastOptions } from "../src/ui";
 
 const ToastButton = (options: ToastOptions) => (
   <>
@@ -33,4 +34,24 @@ export const Busy = meta.story({ args: { message: "Saving the item…", tone: "b
 
 export const WithAction = meta.story({
   args: { message: "Item deleted", action: { label: "Undo", onAction: () => {} } },
+});
+
+// On a phone it moves to the top, so the sheet keeps its buttons in view.
+export const OverABottomSheet = meta.story({
+  args: { message: "Item skipped", tone: "plain" },
+  render: (options) => (
+    <>
+      <BottomSheet open onOpenChange={() => {}} title="Pick a reason">
+        <Button variant="outline" onClick={() => showToast(options)}>
+          Show the toast
+        </Button>
+      </BottomSheet>
+      <Toaster />
+    </>
+  ),
+  play: async ({ canvasElement, userEvent }) => {
+    const { findByRole } = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(await findByRole("button", { name: "Show the toast" }));
+  },
 });

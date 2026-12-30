@@ -29,6 +29,7 @@ export function BottomSheet({ open, onOpenChange, title, label, children }: Bott
         <Drawer.Backdrop className={SCRIM} />
         <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center gw-wide:items-center">
           <Drawer.Popup
+            data-gw-sheet
             aria-label={label}
             className="flex gw-max-h-panel w-full gw-slide-up flex-col overflow-y-auto overscroll-contain gw-rounded-panel rounded-b-none border border-border bg-popover gw-pb-safe text-popover-foreground gw-floating outline-none gw-wide:max-w-112 gw-wide:gw-rounded-panel"
           >

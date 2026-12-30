@@ -70,8 +70,8 @@ function ToastList() {
       toast={toast}
       data-toast={toast.id}
       data-tone={toast.data?.tone}
-      swipeDirection={["down", "left", "right"]}
-      className="absolute inset-x-0 bottom-0 gw-slide-toast gw-rounded-panel border border-border bg-popover text-popover-foreground gw-floating data-limited:hidden"
+      swipeDirection={["up", "down", "left", "right"]}
+      className="absolute inset-x-0 gw-toast-anchor gw-slide-toast gw-rounded-panel border border-border bg-popover text-popover-foreground gw-floating data-limited:hidden"
     >
       <Toast.Content className="flex items-center gap-2 py-1 pr-1 pl-4">
         {ICONS[toast.data?.tone ?? "plain"]}
@@ -90,7 +90,7 @@ export function Toaster() {
   return (
     <Toast.Provider toastManager={toasts} limit={1}>
       <Toast.Portal>
-        <Toast.Viewport className="fixed inset-x-4 gw-bottom-toast z-60 mx-auto max-w-112">
+        <Toast.Viewport className="fixed inset-x-4 gw-toast-viewport z-60 mx-auto max-w-112">
           <ToastList />
         </Toast.Viewport>
       </Toast.Portal>

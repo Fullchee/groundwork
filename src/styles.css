@@ -110,8 +110,27 @@
   max-height: calc(100dvh - var(--gw-safe-top) - var(--gw-safe-bottom) - 2rem);
 }
 
-@utility gw-bottom-toast {
+/* On a phone an open sheet keeps its buttons at the bottom, so a toast moves to the top. */
+@utility gw-toast-viewport {
   bottom: calc(var(--gw-safe-bottom) + var(--gw-toast-bottom));
+
+  @media (width < 40rem) {
+    body:has([data-gw-sheet]) & {
+      top: calc(var(--gw-safe-top) + 1rem);
+      bottom: auto;
+    }
+  }
+}
+
+@utility gw-toast-anchor {
+  bottom: 0;
+
+  @media (width < 40rem) {
+    body:has([data-gw-sheet]) & {
+      top: 0;
+      bottom: auto;
+    }
+  }
 }
 
 /* The browser keeps scrolling and zoom, and leaves sideways swipes to the page. */
