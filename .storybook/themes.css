@@ -1,0 +1,61 @@
+/* Two invented apps. Each value pair is light, then dark. */
+@import "tailwindcss" source(none);
+@import "../src/ui/__tests__/cleared-theme.css";
+@import "../src/styles.css";
+@source "../stories";
+
+@theme {
+  --color-background: light-dark(#f3eee2, #141811);
+  --color-foreground: light-dark(#1d1c19, #ece6d4);
+  --color-card: light-dark(#faf7ef, #1c2118);
+  --color-popover: light-dark(#faf7ef, #1c2118);
+  --color-popover-foreground: light-dark(#1d1c19, #ece6d4);
+  --color-primary: light-dark(#2f5e34, #9cc78e);
+  --color-primary-foreground: light-dark(#faf7ef, #141811);
+  --color-accent: light-dark(#e7dfcc, #262c21);
+  --color-muted-foreground: light-dark(#57544c, #b3ad9b);
+  --color-destructive: light-dark(#a8261c, #ec7f70);
+  --color-border: light-dark(#d3c8ae, #3a4033);
+  --color-input: light-dark(#8c8268, #6f7864);
+  --color-ring: light-dark(#2f5e34, #9cc78e);
+}
+
+[data-theme="botanical"] {
+  --gw-label-font: "Alegreya Sans SC", sans-serif;
+  --gw-title-font: Alegreya, serif;
+  --gw-title-style: italic;
+  --gw-title-weight: 400;
+
+  font-family: "Alegreya Sans", sans-serif;
+}
+
+[data-theme="ledger"] {
+  --color-background: light-dark(#f7f7f7, #0a100e);
+  --color-foreground: light-dark(#000, #eaf2ee);
+  --color-card: light-dark(#fff, #131b18);
+  --color-popover: light-dark(#fff, #131b18);
+  --color-popover-foreground: light-dark(#000, #eaf2ee);
+  --color-primary: light-dark(#008254, #5cd6a6);
+  --color-primary-foreground: light-dark(#fff, #06281b);
+  --color-accent: light-dark(#effcf8, #1b2722);
+  --color-muted-foreground: light-dark(#5c5e62, #a3b0aa);
+  --color-destructive: light-dark(#c42020, #ff8f8f);
+  --color-border: light-dark(#ebebec, #2a3833);
+  --color-input: light-dark(#64666a, #84938c);
+  --color-ring: light-dark(#008254, #5cd6a6);
+
+  font-family: system-ui, sans-serif;
+}
+
+[data-mode="light"] {
+  color-scheme: light;
+}
+
+[data-mode="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}

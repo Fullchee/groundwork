@@ -16,7 +16,7 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["vite-plus/client"]
+    "types": ["node", "vite-plus/client"]
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "stories", ".storybook", "vite.config.ts"]
 }

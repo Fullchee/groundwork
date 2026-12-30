@@ -20,11 +20,20 @@
   "scripts": {
     "check": "vp check && tsc --noEmit",
     "fix": "vp check --fix",
-    "test": "vp test run"
+    "test": "vp test run",
+    "storybook": "storybook dev --port 6006",
+    "build-storybook": "storybook build --output-dir .cache/storybook"
   },
   "devDependencies": {
     "@base-ui/react": "^1.9.0",
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/alegreya-sans-sc": "^5.3.1",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-vitest": "^11.1.0",
+    "@storybook/react-vite": "^11.1.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
@@ -35,6 +44,7 @@
     "playwright": "1.65.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
+    "storybook": "^11.1.0",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2",

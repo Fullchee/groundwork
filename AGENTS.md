@@ -13,6 +13,7 @@ This repo is public. Keep names, data and copy from the private apps out of code
 ## Styles
 
 - Use Tailwind's numeric spacing and shadcn's color names. An app can clear every other scale, so `p-4` works but `text-sm`, `rounded-md` and `sm:` do not. Add a `gw-` utility or variant to `src/styles.css` instead.
+- When you change how a component looks, update its story in `stories/`.
 - Keep tap targets at least 48px tall.
 - `src/ui/__tests__/app.css` clears Tailwind's theme, so tests run as in the strictest app.
 
