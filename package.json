@@ -1,6 +1,6 @@
 {
   "name": "groundwork",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Shared React components for Fullchee's web apps, on Base UI and Tailwind CSS",
   "license": "MIT",
   "repository": "github:Fullchee/groundwork",

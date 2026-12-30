@@ -5,7 +5,7 @@ React components that several web apps share, built on [Base UI](https://base-ui
 See every component in two themes: [fullchee.github.io/groundwork](https://fullchee.github.io/groundwork/).
 
 - `groundwork/ui`: sidebar, button, dialog, bottom sheet and toast, plus the `useSwipeRight` hook.
-- `groundwork/testing`: `swipe`, which sends the touch events of a finger in a browser test.
+- `groundwork/testing`: helpers for browser tests. `swipe` sends the touch events of a finger, and `labelContrast` measures how readable a button is in your colors.
 - `groundwork/styles.css`: the styles that the components need.
 
 ## Use it in an app
@@ -13,7 +13,7 @@ See every component in two themes: [fullchee.github.io/groundwork](https://fullc
 1. Install a tag, with the peer dependencies in [package.json](package.json):
 
    ```bash
-   bun add github:Fullchee/groundwork#v0.1.5
+   bun add github:Fullchee/groundwork#v0.1.6
    ```
 
 2. Import the styles after Tailwind. If the app clears Tailwind's theme with `--*: initial`, import them after that file.
@@ -31,6 +31,21 @@ See every component in two themes: [fullchee.github.io/groundwork](https://fullc
      --gw-label-font: "Alegreya Sans SC", sans-serif;
      --gw-title-font: Alegreya, serif;
    }
+   ```
+
+5. Test that your colors keep every button readable. groundwork works out the pressed colors from yours. Repeat the test for each `variant` you use, and in dark mode:
+
+   ```tsx
+   import { labelContrast } from "groundwork/testing";
+
+   test("a button is easy to read, at rest and under a pointer", async () => {
+     const screen = await render(<Button style={{ transition: "none" }}>Save</Button>);
+     const button = screen.getByRole("button");
+     expect(labelContrast(button.element())).toBeGreaterThanOrEqual(4.5);
+
+     await button.hover();
+     expect(labelContrast(button.element())).toBeGreaterThanOrEqual(4.5);
+   });
    ```
 
 The package ships TypeScript source, so the app's bundler compiles it.
