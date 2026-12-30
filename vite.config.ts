@@ -26,7 +26,7 @@ const storyThemes = process.env["VITEST_STORYBOOK"] ? allThemes.slice(0, 1) : al
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   // With an empty cache, as in CI, a dependency found mid-run reloads the page with a second copy of React.
-  optimizeDeps: { include: ["react-dom/client"] },
+  optimizeDeps: { include: ["react-dom/client", "button-sounds"] },
   test: {
     projects: [
       {

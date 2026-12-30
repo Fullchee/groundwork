@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 import preview from "../.storybook/preview";
+import { ButtonSound } from "../src/sound";
 import { Button } from "../src/ui";
 
 const meta = preview.meta({ title: "Button", component: Button });
@@ -47,5 +48,14 @@ export const Sizes = meta.story({
         <Button size="share">share</Button>
       </div>
     </div>
+  ),
+});
+
+export const Sound = meta.story({
+  render: () => (
+    <>
+      <ButtonSound sound="hi75-soft" />
+      <Button>Press me</Button>
+    </>
   ),
 });

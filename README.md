@@ -5,6 +5,7 @@ React components that several web apps share, built on [Base UI](https://base-ui
 See every component in two themes: [fullchee.github.io/groundwork](https://fullchee.github.io/groundwork/).
 
 - `groundwork/ui`: sidebar, button, dialog, bottom sheet and toast, plus the `useSwipeRight` hook.
+- `groundwork/sound`: `ButtonSound`, which makes every groundwork button click. It is optional.
 - `groundwork/testing`: helpers for browser tests. `swipe` sends the touch events of a finger, and `labelContrast` measures how readable a button is in your colors.
 - `groundwork/styles.css`: the styles that the components need.
 
@@ -49,6 +50,24 @@ See every component in two themes: [fullchee.github.io/groundwork](https://fullc
    ```
 
 The package ships TypeScript source, so the app's bundler compiles it.
+
+### Add button sounds
+
+1. Run `bun add button-sounds`.
+2. Pick a sound from [Button Sounds](https://buttons.joshwcomeau.com), and render `ButtonSound` once, near the root. Give people a way to turn it off:
+
+   ```tsx
+   import { ButtonSound } from "groundwork/sound";
+
+   <>
+     {soundOn && <ButtonSound sound="hi75-soft" volume={0.3} />}
+     <App />
+   </>;
+   ```
+
+3. To make a link that uses `buttonVariants` click too, add `data-slot="button"` to it.
+
+The sound loads from the jsDelivr CDN. To host it yourself, read [self-hosting the audio files](https://github.com/joshwcomeau/button-sounds/blob/main/docs/self-hosting-audio-files.md).
 
 ## Work on it
 

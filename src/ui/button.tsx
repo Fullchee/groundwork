@@ -37,6 +37,10 @@ export type ButtonProps = Omit<ComponentProps<typeof ButtonPrimitive>, "classNam
 
 export function Button({ className, variant, size, ...props }: ButtonProps) {
   return (
-    <ButtonPrimitive className={cn(buttonVariants({ variant, size }), className)} {...props} />
+    <ButtonPrimitive
+      data-slot="button"
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...props}
+    />
   );
 }
