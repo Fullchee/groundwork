@@ -192,6 +192,20 @@
   }
 }
 
+@utility gw-spin {
+  animation: gw-spin 1s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes gw-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
 @utility gw-slide-toast {
   transform: translate(var(--toast-swipe-movement-x, 0), var(--toast-swipe-movement-y, 0));
   transition:

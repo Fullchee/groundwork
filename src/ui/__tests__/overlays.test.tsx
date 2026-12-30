@@ -120,3 +120,25 @@ describe("a toast", () => {
     await expect.element(screen.getByText("Could not save")).not.toBeInTheDocument();
   });
 });
+
+test.each(["modal", "side-sheet"] as const)(
+  "a titled %s keeps its title and close button off the edge of the screen",
+  async (placement) => {
+    const screen = await render(
+      <Dialog open>
+        <DialogContent placement={placement} title="Edit the item">
+          Fields
+        </DialogContent>
+      </Dialog>,
+    );
+    const dialog = screen.getByRole("dialog", { name: "Edit the item" });
+    await expect.element(dialog).toBeVisible();
+
+    const edge = dialog.element().getBoundingClientRect();
+    const title = screen.getByRole("heading").element().getBoundingClientRect();
+    const close = dialog.getByRole("button", { name: "Close" }).element().getBoundingClientRect();
+    expect(title.left - edge.left).toBeGreaterThanOrEqual(16);
+    expect(edge.right - close.right).toBeGreaterThanOrEqual(16);
+    expect(close.top - edge.top).toBeGreaterThanOrEqual(16);
+  },
+);

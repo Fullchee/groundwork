@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "./button";
+import { cn } from "./cn";
 
 export const Dialog = DialogPrimitive.Root;
 
@@ -55,12 +56,15 @@ export function DialogContent({
   label,
   children,
 }: DialogContentProps) {
+  // These placements run to the edge of the screen, and leave the padding of their content to the app.
+  const isEdgeToEdge = placement === "modal" || placement === "side-sheet";
+
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop className={SCRIM} />
       <DialogPrimitive.Popup aria-label={label} className={popupVariants({ placement })}>
         {title !== undefined && (
-          <div className="flex items-center gap-2">
+          <div className={cn("flex items-center gap-2", isEdgeToEdge && "px-4 pt-4")}>
             <DialogTitle>{title}</DialogTitle>
             <DialogPrimitive.Close
               aria-label="Close"
@@ -70,7 +74,11 @@ export function DialogContent({
             </DialogPrimitive.Close>
           </div>
         )}
-        {description !== undefined && <DialogDescription>{description}</DialogDescription>}
+        {description !== undefined && (
+          <div className={cn(isEdgeToEdge && "px-4")}>
+            <DialogDescription>{description}</DialogDescription>
+          </div>
+        )}
         {children}
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>

@@ -6,7 +6,7 @@ const ICONS = {
   plain: null,
   success: <CircleCheck aria-hidden className="size-5 shrink-0 gw-text-success" />,
   error: <CircleAlert aria-hidden className="size-5 shrink-0 text-destructive" />,
-  busy: <LoaderCircle aria-hidden className="size-5 shrink-0 text-muted-foreground" />,
+  busy: <LoaderCircle aria-hidden className="gw-spin size-5 shrink-0 text-muted-foreground" />,
 };
 
 type Tone = keyof typeof ICONS;

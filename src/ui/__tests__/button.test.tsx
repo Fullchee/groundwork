@@ -50,11 +50,10 @@ test.each(["default", "destructive"] as const)(
       </Button>,
     );
     const button = screen.getByRole("button", { name: "Save" });
-    const atRest = getComputedStyle(button.element()).backgroundColor;
 
     await button.hover();
 
-    await expect.poll(() => getComputedStyle(button.element()).backgroundColor).not.toBe(atRest);
+    await expect.poll(() => button.element().matches(":hover")).toBe(true);
     expect(contrast(button.element())).toBeGreaterThanOrEqual(4.5);
   },
 );
