@@ -9,13 +9,13 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/85 active:bg-primary/85",
+        default: "gw-press-primary bg-primary text-primary-foreground",
         outline: "border-input bg-card text-foreground hover:bg-accent active:bg-accent",
         secondary: "bg-accent text-foreground hover:bg-accent/80 active:bg-accent/80",
         ghost: "text-foreground hover:bg-accent active:bg-accent",
         link: "text-primary underline-offset-4 hover:underline active:underline",
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 active:bg-destructive/20",
+          "gw-press-destructive bg-destructive/10 text-destructive hover:bg-destructive/20 active:bg-destructive/20",
         /** A filled state that is not an achievement. */
         ink: "bg-foreground text-background hover:bg-foreground/85 active:bg-foreground/85",
       },

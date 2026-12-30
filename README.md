@@ -11,7 +11,7 @@ React components that several web apps share, built on [Base UI](https://base-ui
 1. Install a tag, with the peer dependencies in [package.json](package.json):
 
    ```bash
-   bun add github:Fullchee/groundwork#v0.1.2
+   bun add github:Fullchee/groundwork#v0.1.3
    ```
 
 2. Import the styles after Tailwind. If the app clears Tailwind's theme with `--*: initial`, import them after that file.

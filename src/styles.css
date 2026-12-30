@@ -71,6 +71,24 @@
   color: var(--gw-success);
 }
 
+/*
+ * A pressed button moves toward the text color, never toward the page: fading it takes the label below
+ * a contrast of 4.5:1.
+ */
+@utility gw-press-primary {
+  &:hover,
+  &:active {
+    background-color: color-mix(in oklab, var(--color-primary), var(--color-foreground) 15%);
+  }
+}
+
+@utility gw-press-destructive {
+  &:hover,
+  &:active {
+    color: color-mix(in oklab, var(--color-destructive), var(--color-foreground) 25%);
+  }
+}
+
 @utility gw-focus {
   outline: 2px solid transparent;
 
