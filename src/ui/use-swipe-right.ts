@@ -50,17 +50,21 @@ export function useSwipeRight(areaRef: RefObject<HTMLElement | null>, onSwipe: (
       start = { x: touch.clientX, y: touch.clientY };
     };
 
-    const onMove = ({ touches }: TouchEvent) => {
+    const onMove = ({ touches, target, defaultPrevented }: TouchEvent) => {
       const [touch, second] = touches;
 
       if (start === null || touch === undefined) return;
       const right = touch.clientX - start.x;
       const isSideways = Math.abs(right) > SIDEWAYS_RATIO * Math.abs(touch.clientY - start.y);
 
-      if (second !== undefined) start = null;
+      if (defaultPrevented || second !== undefined) start = null;
       else if (isSideways && Math.abs(right) >= SWIPE_PX) {
         start = null;
-        if (right > 0) onSwipeRef.current();
+
+        if (right < 0) return;
+        // A browser sends this when it takes over a touch; it ends a hold that waits under the finger.
+        target?.dispatchEvent(new PointerEvent("pointercancel", { bubbles: true }));
+        onSwipeRef.current();
       }
     };
 

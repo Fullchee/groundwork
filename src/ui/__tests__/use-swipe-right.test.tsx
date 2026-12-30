@@ -46,3 +46,32 @@ test.each([
 
   expect(onSwipe).not.toHaveBeenCalled();
 });
+
+test("a swipe right ends a hold that waits under the finger", async () => {
+  const onPointerCancel = vi.fn<() => void>();
+  await render(
+    <div onPointerCancel={onPointerCancel}>
+      <SwipeArea onSwipe={vi.fn<() => void>()} />
+    </div>,
+  );
+
+  await swipe({ from: [50, 260], to: [250, 260] });
+
+  expect(onPointerCancel).toHaveBeenCalledOnce();
+});
+
+test("a touch that another handler took over is ignored", async () => {
+  const onSwipe = vi.fn<() => void>();
+  await render(<SwipeArea onSwipe={onSwipe} />);
+  const target = document.elementFromPoint(50, 260);
+  const area = target?.parentElement;
+  if (!area) throw new Error("no swipe area on the page");
+  const takeOver = (event: Event) => event.preventDefault();
+  // Capture runs first, as a handler on a child would.
+  area.addEventListener("touchmove", takeOver, { capture: true, passive: false });
+
+  await swipe({ from: [50, 260], to: [250, 260] });
+
+  area.removeEventListener("touchmove", takeOver, { capture: true });
+  expect(onSwipe).not.toHaveBeenCalled();
+});
