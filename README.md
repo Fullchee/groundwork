@@ -39,7 +39,7 @@ See every component in two themes: [fullchee.github.io/groundwork](https://fullc
    import { labelContrast } from "groundwork/testing";
 
    test("a button is easy to read, at rest and under a pointer", async () => {
-     const screen = await render(<Button style={{ transition: "none" }}>Save</Button>);
+     const screen = await render(<Button className="transition-none">Save</Button>);
      const button = screen.getByRole("button");
      expect(labelContrast(button.element())).toBeGreaterThanOrEqual(4.5);
 
