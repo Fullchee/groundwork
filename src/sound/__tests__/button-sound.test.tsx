@@ -1,7 +1,7 @@
 import { load, press, release } from "button-sounds";
 import { beforeEach, expect, test, vi } from "vite-plus/test";
 import { render } from "vitest-browser-react";
-import { Button } from "../../ui";
+import { Button, SidebarButton } from "../../ui";
 import { ButtonSound } from "../index";
 
 vi.mock("button-sounds", () => ({ load: vi.fn(), press: vi.fn(), release: vi.fn() }));
@@ -34,6 +34,20 @@ test("only groundwork buttons play a sound", async () => {
   );
 
   await screen.getByRole("button").click();
+
+  expect(press).not.toHaveBeenCalled();
+  expect(release).not.toHaveBeenCalled();
+});
+
+test("the button that opens the sidebar plays no sound", async () => {
+  const screen = await render(
+    <>
+      <ButtonSound sound="hi75-soft" />
+      <SidebarButton />
+    </>,
+  );
+
+  await screen.getByRole("button", { name: "Open sidebar" }).click();
 
   expect(press).not.toHaveBeenCalled();
   expect(release).not.toHaveBeenCalled();

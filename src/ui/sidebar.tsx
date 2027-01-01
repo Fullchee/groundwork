@@ -17,7 +17,14 @@ export const SidebarButton = ({ className }: { className?: string | undefined })
   <Drawer.Trigger
     handle={phoneSidebar}
     render={
-      <Button variant="ghost" size="icon" aria-label="Open sidebar" className={cn(className)} />
+      // `ButtonSound` clicks only for the slot "button", so this name keeps it silent.
+      <Button
+        data-slot="sidebar-button"
+        variant="ghost"
+        size="icon"
+        aria-label="Open sidebar"
+        className={cn(className)}
+      />
     }
   >
     <Menu aria-hidden />

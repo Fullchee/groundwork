@@ -5,7 +5,7 @@ React components that several web apps share, built on [Base UI](https://base-ui
 See every component in two themes: [fullchee.github.io/groundwork](https://fullchee.github.io/groundwork/).
 
 - `groundwork/ui`: sidebar, button, dialog, bottom sheet and toast, plus the `useSwipeRight` hook.
-- `groundwork/sound`: `ButtonSound`, which makes every groundwork button click. It is optional.
+- `groundwork/sound`: `ButtonSound`, which makes every groundwork button click, except the one that opens the sidebar. It is optional.
 - `groundwork/testing`: helpers for browser tests. `swipe` sends the touch events of a finger, and `labelContrast` measures how readable a button is in your colors.
 - `groundwork/styles.css`: the styles that the components need.
 

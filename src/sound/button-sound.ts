@@ -8,7 +8,7 @@ export type ButtonSoundProps = {
   volume?: number;
 };
 
-/** Render it once, near the root: every groundwork button then clicks. Stop rendering it to mute them. */
+/** Render it once, near the root: every groundwork button then clicks, except `SidebarButton`. Stop rendering it to mute them. */
 export function ButtonSound({ sound, volume = 0.5 }: ButtonSoundProps) {
   useEffect(() => load(sound), [sound]);
 
